@@ -1,0 +1,8 @@
+---
+- name: Bootstrap Rocky Linux worker nodes
+  hosts: linux_servers
+  become: true
+
+  roles:
+    - bootstrap
+

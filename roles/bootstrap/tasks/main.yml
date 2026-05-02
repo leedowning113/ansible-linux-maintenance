@@ -1,0 +1,41 @@
+---
+- name: Create automation user
+  ansible.builtin.user:
+    name: "{{ bootstrap_user }}"
+    shell: "{{ bootstrap_user_shell }}"
+    create_home: true
+    groups: "{{ bootstrap_user_group }}"
+    append: true
+    state: present
+
+- name: Create .ssh directory for automation user
+  ansible.builtin.file:
+    path: "/home/{{ bootstrap_user }}/.ssh"
+    state: directory
+    owner: "{{ bootstrap_user }}"
+    group: "{{ bootstrap_user }}"
+    mode: "0700"
+
+- name: Add SSH public key for automation user
+  ansible.builtin.lineinfile:
+    path: "/home/{{ bootstrap_user }}/.ssh/authorized_keys"
+    line: "{{ bootstrap_public_key }}"
+    create: true
+    owner: "{{ bootstrap_user }}"
+    group: "{{ bootstrap_user }}"
+    mode: "0600"
+    state: present
+
+- name: Allow passwordless sudo for automation user
+  ansible.builtin.copy:
+    dest: "/etc/sudoers.d/{{ bootstrap_user }}"
+    content: "{{ bootstrap_user }} ALL=(ALL) NOPASSWD: ALL\n"
+    owner: root
+    group: root
+    mode: "0440"
+
+- name: Validate sudoers file
+  ansible.builtin.command:
+    cmd: "visudo -cf /etc/sudoers.d/{{ bootstrap_user }}"
+  changed_when: false
+

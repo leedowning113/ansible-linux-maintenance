@@ -1,0 +1,20 @@
+---
+- name: Copy health check script
+  ansible.builtin.copy:
+    src: health-check.sh
+    dest: /usr/local/bin/health-check.sh
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Run health check script
+  ansible.builtin.command:
+    cmd: "/usr/local/bin/health-check.sh {{ server_role }}"
+  register: health_check_result
+  changed_when: false
+  failed_when: false
+
+- name: Show health check result
+  ansible.builtin.debug:
+    msg: "{{ health_check_result.stdout_lines }}"
+

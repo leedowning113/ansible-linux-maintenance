@@ -1,0 +1,8 @@
+---
+- name: Update Rocky Linux packages
+  hosts: linux_servers
+  become: true
+
+  roles:
+    - package_update
+
