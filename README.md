@@ -6,6 +6,7 @@
 
 | 역할 | 호스트 | IP | 주요 서비스 |
 |---|---|---|---|
+| Control | ansible | 192.168.45.174 | Ansible 관리 노드 |
 | Web | web01 | 192.168.45.200 | Nginx/httpd, React |
 | WAS | was01 | 192.168.45.201 | FastAPI, Uvicorn |
 | DB | db01 | 192.168.45.202 | MariaDB |
